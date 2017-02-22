@@ -37,4 +37,8 @@ It will first do some checks and ask whether or not you are sure what you are ab
 You can go and do something else, as it is a lengthy process (about 2 hours, depending on your internet speed) downloading all packages, compiling those and installing them. But be sure to check every once in a while, as you will have to provide the user password a couple of times.
 
 Once the script is ready you will have a new directory dab in the home directory in which the ODR software is located.
-
+You can check the availability of the programs by running them with the -h option, which will show the help information, e.g.
+```
+    $ odr-audioenc -h
+```
+Now the fun starts ! Let's see how to encode using ODR-AudioEnc !
