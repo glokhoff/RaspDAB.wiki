@@ -41,4 +41,4 @@ You can check the availability of the programs by running them with the -h optio
 ```
     $ odr-audioenc -h
 ```
-Now the fun starts ! Let's see how to encode using ODR-AudioEnc !
+Now the fun starts ! Let's see how to [encode using ODR-AudioEnc](https://github.com/glokhoff/RaspDAB/wiki/5-Encode-audio-with-ODR-AudioEnc) !
