@@ -1,0 +1,1 @@
+The first thing to do is to install the Raspbian operating system on the SD card for your Raspberry Pi.
