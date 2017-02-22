@@ -26,3 +26,16 @@ To add the new user type
 Instead of USERID you just type any name for the new user you can think of. Make it something you can remember easily, but shouldn't be too obvious so it is difficult to guess. In the examples here we use 'odr' as it is also used in many scripts and other documentation, but for security you better use something else.
 You will have to provide a new password for the new user account. Don't make it the same as for the user 'pi' ! Some user details can be provided as well, but this is not mandatory.
 
+Next we need to ensure the new user can also run commands as superuser. This is done by editing the file /etc/sudoers using the visudo program:
+```
+    $ sudo visudo -f /etc/sudoers
+```
+This opens a simple text editor that can be used to change the file. You will have to scroll down to the line under the line
+```
+    root    All=(ALL:ALL) ALL
+```
+Add a similar line but change 'root' into the USERID you have chosen. 
+Save the change by pressing CTRL and O ("CTRL+O") simultaneously, confirm the filename by pressing ENTER and exit the editor using CTRL+X .
+
+Next it is time to reboot and log in as the new user, and install the OpendigitalRadio software.
+
