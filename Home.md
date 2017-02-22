@@ -3,4 +3,11 @@ Welcome to the RaspDAB wiki!
 
 Here's the run down of the steps to take:
 
-* Check the Requirements if you have everything you need
+* Check the [Requirements](https://github.com/glokhoff/RaspDAB/wiki/Requirements) whether you have everything you need
+* Install Raspbian on the SD card
+* Some steps to create a new user
+* Install the OpenDigitalRadio software
+* Get ODR-AudioEnc to operate
+* Get ODR-DabMux to operate
+* Get ODR-PadEnc to operate
+* Automate operation with Supervisor
