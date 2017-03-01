@@ -5,7 +5,7 @@ I selected 'wait for network' during start up, as I want to make sure the networ
 
 On the 'Interfaces' tab I only enabled the VNC interface, such that it is possible to control the system remotely using a VNC viewer. 
 
-Finally, set all items on the 'Localization' tab to their correct value. Especially the time setting will be used to copy the time to the DAB signal.
+Finally, set all items on the 'Localization' tab to their correct value. Especially the time setting will be used to copy the time to the DAB signal. You will have to reboot to activate these settings.
 
 # Some checks
 
