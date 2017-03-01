@@ -20,4 +20,4 @@ More options will be explained on a page fully dedicated to the ODR-AudioEnc set
 
 If you run the program with the command line as shown above you will see it provides some information on what it is doing and a display showing the volume of the audio signal.
 
-Leave this program running while we start for a look at the ODR-DabMux program.
+Leave this program running while we start for [a look at the ODR-DabMux program]( https://github.com/glokhoff/RaspDAB/wiki/6-Generate-the-multiplex-with-ODR-DabMux ).
