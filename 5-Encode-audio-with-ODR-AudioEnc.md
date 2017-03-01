@@ -2,7 +2,7 @@ If you have checked the installation of the OpenDigitalRadio software with the -
 
 A typical invokation of odr-audioenc looks like:
 ```
-    $ odr-audioenc -v http://server-66.stream-server.nl:8852 -C 200 -b 64 -o tcp://localhost:59000 -D -L --audio-resampler=samplerate -L --src-converter-type=0 -l -v
+    $ odr-audioenc -v http://server-66.stream-server.nl:8852 -C 200 -b 64 -o tcp://localhost:59000 -D -L --audio-resampler=samplerate -L --src-converter-type=0 -l -V
 ```
 (all typed on one line, don't press ENTER in between !) Let's look in more detail to each of the options:
 
@@ -14,7 +14,7 @@ where the output signal should go. In this case it is made available on port 590
 * - D   Drift compensation. There is always some difference between the clock signal of the audio encoder of e.g. the incoming stream and the output clock signal (crystals always have a small deviation, and with many stations sharing a single DAB multiplex some drift compensation is necessary). See also the explanation in the help information for odr-audioenc.
 * -L --audio-resampler=samplerate -L --src-converter-type=0    these are options for the VLC library, informing it should use the 'samplerate' resampler and use the best quality available.
 * -l   this will show a display of the input signal like a VU meter
-* -v   this will provide some detail about what the program is doing
+* -V   this will provide some detail about what the program is doing
 
 More options will be explained on a page fully dedicated to the ODR-AudioEnc settings.
 
