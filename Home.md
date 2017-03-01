@@ -9,5 +9,6 @@ Here's the run down of the steps to take:
 * Install the OpenDigitalRadio software
 * Get ODR-AudioEnc to operate
 * Get ODR-DabMux to operate
+* Go on air with the EasyDab board
 * Get ODR-PadEnc to operate
 * Automate operation with Supervisor
