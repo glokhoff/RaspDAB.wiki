@@ -37,5 +37,5 @@ This opens a simple text editor that can be used to change the file. You will ha
 Add a similar line but change 'root' into the USERID you have chosen. 
 Save the change by pressing CTRL and O ("CTRL+O") simultaneously, confirm the filename by pressing ENTER and exit the editor using CTRL+X .
 
-Next it is time to reboot and log in as the new user, and [install the OpendigitalRadio software](https://github.com/glokhoff/RaspDAB/wiki/Installing-the-OpenDigitalRadio-software).
+Next it is time to reboot and log in as the new user, and [install the OpendigitalRadio software]( https://github.com/glokhoff/RaspDAB/wiki/4-Installing-the-OpenDigitalRadio-software ).
 
