@@ -258,6 +258,14 @@ And that's the end of the multiplex configuration file.
 
 As mentioned above, once you have defined your multiplex configuration file, you can start the multiplexer with
 ```
-    odr-dabmux PATH_TO/NAME_OF_CONFIGURATION.mux
+    $ odr-dabmux PATH_TO/NAME_OF_CONFIGURATION.mux
 ```
 If your configuration file is OK, you will see an overview of the settings you provided, and some messages indicating the multiplexer has started.
+
+In the repository you can find a RaspDab.mux example that you can use to generate a multiplex with one or two audio programs. Create a new directory in the home directory with the name 'config' in which we will store all configuration files for the project. And in this directory make a subdirectory called 'mux' to store the multiplex configuration files. So let's store RaspDab.mux there. 
+
+Assuming you invoke the program from the home directory, you can now issue the command
+```
+    $ odr-dabmux ./config/mux/RaspDab.mux
+```
+Leave this also running, as it is time to get to the EasyDAB board...
