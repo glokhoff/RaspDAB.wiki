@@ -9,7 +9,8 @@ The first part of the control page is about the Network Settings. You can set
 - MAC address : unless you have a special reason to change this, just leave as is;
 - Connection mode : for this example we use TCP-Client. The board will request a connection to the DabMux program;
 - Remote IP : the IP address of the Raspberry Pi on which you operate the DabMux program. This can be on the same LAN or on another address, even over the Internet;
-- Remote port : the port number that you have selected in the mux configuration file for the ZeroMQ handshake
+- Remote port : the port number that you have selected in the mux configuration file for the ZeroMQ handshake.
+
 For this project we enable the ZeroMQ Client Handshake and select no delayed TCP ACK.
  
 
