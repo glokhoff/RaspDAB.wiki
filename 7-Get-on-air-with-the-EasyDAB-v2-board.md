@@ -29,4 +29,4 @@ Once you have set everything to your liking, click on 'apply config', which will
 
 The restart will also change its IP address to the one you selected. Make sure the network address you selected for the Raspberry Pi can be reached from the EasyDab board, over a LAN connection or even through the Internet. If you have the ODR-DabMux and ODR-AudioEnc active on the Raspberry Pi the EasyDab should be able to reach it and after about 10 to 20 seconds start to transmit on the DAB channel you set. Your DAB ensemble is on air ! 
 
-Now, if you want to add Program Associated Data, let's see how to use [ODR-PadEnc]( https://github.com/glokhoff/RaspDAB/wiki/8-Let's-add-Program-Associated-Data-! ).
+Now, if you want to add Program Associated Data, let's see [how to use ODR-PadEnc]( https://github.com/glokhoff/RaspDAB/wiki/8-Let's-add-Program-Associated-Data-! ).
