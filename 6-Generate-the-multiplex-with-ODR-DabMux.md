@@ -125,7 +125,8 @@ Keep this as is, but make sure the system clock of the Raspberry is synchronized
         shortlabel "ODR"
     }
 ```
-Think carefully about the name for your multiplex. It is not clear why the shortlabel has to be derived from the label as explained above... With the complexity of the DAB system, this seems a weird attempt to save storage ?
+Think carefully about the name for your multiplex. Some DAB receivers will use the longer label, but some with just an RDS like display will use the shortlabel of maximum 8 characters. It is not clear why the shortlabel has to be derived from the label as explained above... With all the complexity of the DAB system, why this strange restriction ? (e.g. I could think of a label 'Radio Four', but with this restriction one cannot make the short label 'Radio 4'...)
+
 ```
     ; Definition of DAB services
     services {
