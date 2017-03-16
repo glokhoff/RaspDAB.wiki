@@ -6,6 +6,10 @@ So we first need to create the FIFO. This is done with
 ```
     $ mkfifo /tmp/PAD_srv1.fifo
 ```
-You can give any name for the fifo file, but here we stick to PAD_[service name].fifo for clarity.
+You can give any name for the fifo file, but here we stick to PAD_[service name].fifo for clarity. And it is placed in the /tmp folder as it is just a conduit to transfer information from one program to another.
+
+# DLS Text
+
+The DLS text information is normally shown as scrolling text on the display of the receiver. Each line of text can be at maximum 128 characters. 
 
 _More Instructions how to add PAD will follow here_
