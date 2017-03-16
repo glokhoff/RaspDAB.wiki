@@ -42,7 +42,7 @@ It's always clever to read the documentation. I hope you take the time to do it 
         ; the DAB Transmission mode (values 1-4 accepted)
         dabmode 1
 ```
-Always used dabmode 1, it's the only one really used...
+Always use dabmode 1, it's the only one really used...
 
 ```
     ; the number of ETI frames to generate (set to 0 to get an unlimited number)
