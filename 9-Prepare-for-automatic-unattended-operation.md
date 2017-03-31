@@ -28,33 +28,33 @@ or from the graphical file manager. In this folder we make 2 subfolders, supervi
 Again, you can also do this with the graphical filemanager.
 Now we can make the symbolic links:
 ```
-   $ sudo ln -s /home/config/supervisor/p1.conf /etc/supervisor/conf.d/p1.conf
+   $ sudo ln -s /home/config/supervisor/srv1.conf /etc/supervisor/conf.d/srv1.conf
 ```
-for the configuration file for program p1 (the name is arbitrary, you can use your own names to make identification of the stations easy). Do this for all stations that you want include in the ensemble.
+for the configuration file for program srv1 (the name is arbitrary, you can use your own names to make identification of the stations easy). Do this for all stations that you want include in the ensemble.
 
 # The contents of the configuration file #
 
 Now let's have a look at the configuration file for the encoders. The following are examples:
 ```
-   [program:encoder-p1]
+   [program:encoder-srv1]
    # DAB encoding using odr-audioenc
-   command=/usr/local/bin/odr-audioenc -v [URL of audio stream] -C 200 -b 64 -r 48000 -c 2 -o tcp://localhost:59001 -D -L --audio-resampler=samplerate -L --src-converter-type=0 -p 58 -P /tmp/p1-pad.fifo
+   command=/usr/local/bin/odr-audioenc -v [URL of audio stream] -C 200 -b 64 -r 48000 -c 2 -o tcp://localhost:59001 -D -L --audio-resampler=samplerate -L --src-converter-type=0 -p 58 -P /tmp/srv1-pad.fifo
    autostart=true
    autorestart=true
    priority=10
-   stderr_logfile=/var/log/supervisor/p1.log
-   stdout_logfile=/var/log/supervisor/p1.log
+   stderr_logfile=/var/log/supervisor/srv1.log
+   stdout_logfile=/var/log/supervisor/srv1.log
 
-   [program:pad-p1]
+   [program:pad-srv1]
    # PAD encoding using odr-padenc
-   command=/usr/local/bin/odr-padenc -o /tmp/p1-pad.fifo -t /home/[UserID]/dab/PAD/p1/dls/p1-DLS.txt
+   command=/usr/local/bin/odr-padenc -o /tmp/srv1-pad.fifo -t /home/[UserID]/dab/PAD/srv1/dls/srv1-DLS.txt
    autostart=true
    autorestart=true
    priority=10
-   stderr_logfile=/var/log/supervisor/pad-p1.log
-   stdout_logfile=/var/log/supervisor/pad-p1.log
+   stderr_logfile=/var/log/supervisor/pad-srv1.log
+   stdout_logfile=/var/log/supervisor/pad-srv1.log
 ```
-So you define a name for the program that supervisor uses to identify the process it governs. In this case 2 programs, the audio encoder and PAD encoder for station p1.
+So you define a name for the program that supervisor uses to identify the process it governs. In this case 2 programs, the audio encoder and PAD encoder for station srv1.
 
 You declare the command line as if you would invoke the program from a command line in a terminal window. Note that we don't use the more verbose reporting, as this would all be put in the log file, which is not necessary.
 The next 2 lines tell the supervisor program to start the program automatically, and also restart it when it stops. Then you can decalre the priority, which in our case should all be the same - perhaps with the exception of the multiplexer. And you provide the location of the log files, in this case just one file in which both error and normal log messages are collected.
@@ -72,8 +72,6 @@ The configuration file for the multiplexer is similar:
    stdout_logfile=/var/log/supervisor/mux.log
 ``` 
 Note we give this priority 1 as the multiplexer should always run.
-
- 
 
 
 
