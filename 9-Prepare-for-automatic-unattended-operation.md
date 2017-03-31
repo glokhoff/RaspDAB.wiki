@@ -11,11 +11,9 @@ We first need to install it with
 
 This will probably also install python-meld3 as it needs that package to function correctly.
 
-# Creating symbolic links #
+# Supervisor configuration files folder #
 
-For each radio program that will be part of the multiplex ensemble you need to create a symbolic link into the  /etc/supervisor/conf.d/ folder. This is where the configuration file will be stored that will tell the supervisor program the parameters for the audio and PAD encoders and the multiplexer.
-
-In this manual we will put the configuration files in a folder config in the user's home directory. If you want to put this elsewhere you need to make appropriate changes to the commands shown here. You can do this from a terminal window with 
+In this manual we will put the supervisor configuration files in a folder config in the user's home directory. If you want to put this elsewhere you need to make appropriate changes to the commands shown here. You can do this from a terminal window with 
 ```
    $ mkdir config
 ```
@@ -26,11 +24,8 @@ or from the graphical file manager. In this folder we make 2 subfolders, supervi
    $ mkdir mux
 ```
 Again, you can also do this with the graphical filemanager.
-Now we can make the symbolic links:
-```
-   $ sudo ln -s /home/config/supervisor/srv1.conf /etc/supervisor/conf.d/srv1.conf
-```
-for the configuration file for program srv1 (the name is arbitrary, you can use your own names to make identification of the stations easy). Do this for all stations that you want include in the ensemble.
+
+Now we can make the configuration file for program srv1 (the name is arbitrary, you can use your own names to make identification of the stations easy). Do this for all stations that you want include in the ensemble.
 
 # The contents of the configuration file #
 
@@ -73,32 +68,35 @@ The configuration file for the multiplexer is similar:
 ``` 
 Note we give this priority 1 as the multiplexer should always run.
 
+# Creating symbolic links #
 
+For each radio program that will be part of the multiplex ensemble you need to create a symbolic link into the  /etc/supervisor/conf.d/ folder. This is where supervisor will look for the configuration files. Providing symbolic links will point the program to the files we just created, so supervisor will know the parameters for the audio and PAD encoders and the multiplexer.
 
+Now we can make the symbolic links:
+```
+   $ sudo ln -s /home/config/supervisor/srv1.conf /etc/supervisor/conf.d/srv1.conf
+```
+for the configuration file for program srv1. You should do this for all stations you want to include in the multiplex and the multiplex program configuration file itself.
 
- and call supervisorctl to reread and update configuration. Please refer to the official supervisor documentation for details.
+# Getting Supervisor to work #
 
-Example :
-
-    
-    sudo supervisorctl reread
-    sudo supervisorctl update
-
-All services are launched from supervisor.
+For every change you make to the configuration files you need to call supervisorctl to reread and update its configuration: 
+```
+   $ sudo supervisorctl reread
+   $ sudo supervisorctl update
+```
+This will start supervisord and install it as a deamon, so it will automatically start from now on and start/restart the programs. All services are launched from supervisor, you don't need to start them manually anymore.
 
 To show status of all services :
-
-    sudo supervisorctl status
-
+```
+   $ sudo supervisorctl status
+```
 To [stop|start|restart] a service :
+```
+   $ sudo supervisorctl [stop|start|restart] service-name
+```
+To apply change after change anything in /home/[UserID]/config/supervisor/ file you need to call supervisor to reread and update configuration.
 
-    sudo supervisorctl [stop|start|restart] service-name
+Supervisor redirects all logs from the tools to files in /var/log/supervisor/ You may need to ensure yourself that this directory exists. The logs will get rotated according to the policy defined by your distribution. More details in the child logging section of the documentation. Please refer to the official supervisor documentation for more details.
 
-To apply change after change anything in /home/odr/config/supervisor/ file you need to call supervisor to reread and update configuration.
-
-    sudo supervisorctl reread
-    sudo supervisorctl update
-
-Supervisor redirects all logs from the tools to files in /var/log/supervisor/ You may need to ensure yourself that this directory exists. The logs will get rotated according to the policy defined by your distribution. More details in the child logging section of the documentation.
-
-_Instructions on how to install supervisor and use it will follow here_
+If you have correctly installed all programs and configured them correctly you will now have a micro DAB transmitter, with the audio encoding, PAD encoding and multiplexer in a single Raspberry Pi and the modulator in the EasyDAB v2 board, that will automatically start to encode and multiplex and subsequently modulate and transmit the DAB ensemble as soon as you provide a supply voltage. It may take about a minute for the whole process to start, but once it does it will continue until you remove the supply voltage again.
