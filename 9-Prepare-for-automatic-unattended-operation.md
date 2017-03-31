@@ -6,7 +6,7 @@ To do so we use a software package called supervisor (extended information can b
 We first need to install it with
 
 ```
-   sudo apt-get install supervisor
+   $ sudo apt-get install supervisor
 ```
 
 This will probably also install python-meld3 as it needs that package to function correctly.
@@ -15,6 +15,65 @@ This will probably also install python-meld3 as it needs that package to functio
 
 For each radio program that will be part of the multiplex ensemble you need to create a symbolic link into the  /etc/supervisor/conf.d/ folder. This is where the configuration file will be stored that will tell the supervisor program the parameters for the audio and PAD encoders and the multiplexer.
 
+In this manual we will put the configuration files in a folder config in the user's home directory. If you want to put this elsewhere you need to make appropriate changes to the commands shown here. You can do this from a terminal window with 
+```
+   $ mkdir config
+```
+or from the graphical file manager. In this folder we make 2 subfolders, supervisor and mux:
+```
+   $ chdir config
+   $ mkdir supervisor
+   $ mkdir mux
+```
+Again, you can also do this with the graphical filemanager.
+Now we can make the symbolic links:
+```
+   $ sudo ln -s /home/config/supervisor/p1.conf /etc/supervisor/conf.d/p1.conf
+```
+for the configuration file for program p1 (the name is arbitrary, you can use your own names to make identification of the stations easy). Do this for all stations that you want include in the ensemble.
+
+# The contents of the configuration file #
+
+Now let's have a look at the configuration file for the encoders. The following are examples:
+```
+   [program:encoder-p1]
+   # DAB encoding using odr-audioenc
+   command=/usr/local/bin/odr-audioenc -v [URL of audio stream] -C 200 -b 64 -r 48000 -c 2 -o tcp://localhost:59001 -D -L --audio-resampler=samplerate -L --src-converter-type=0 -p 58 -P /tmp/p1-pad.fifo
+   autostart=true
+   autorestart=true
+   priority=10
+   stderr_logfile=/var/log/supervisor/p1.log
+   stdout_logfile=/var/log/supervisor/p1.log
+
+   [program:pad-p1]
+   # PAD encoding using odr-padenc
+   command=/usr/local/bin/odr-padenc -o /tmp/p1-pad.fifo -t /home/[UserID]/dab/PAD/p1/dls/p1-DLS.txt
+   autostart=true
+   autorestart=true
+   priority=10
+   stderr_logfile=/var/log/supervisor/pad-p1.log
+   stdout_logfile=/var/log/supervisor/pad-p1.log
+```
+So you define a name for the program that supervisor uses to identify the process it governs. In this case 2 programs, the audio encoder and PAD encoder for station p1.
+
+You declare the command line as if you would invoke the program from a command line in a terminal window. Note that we don't use the more verbose reporting, as this would all be put in the log file, which is not necessary.
+The next 2 lines tell the supervisor program to start the program automatically, and also restart it when it stops. Then you can decalre the priority, which in our case should all be the same - perhaps with the exception of the multiplexer. And you provide the location of the log files, in this case just one file in which both error and normal log messages are collected.
+
+Make similar files for each station, and put these in the config/supervisor folder.
+
+The configuration file for the multiplexer is similar:
+```
+   [program:mux]
+   command=/usr/local/bin/odr-dabmux -e /home/[UserID]/config/mux/dab.mux
+   autostart=true
+   autorestart=true
+   priority=1
+   stderr_logfile=/var/log/supervisor/mux.log
+   stdout_logfile=/var/log/supervisor/mux.log
+``` 
+Note we give this priority 1 as the multiplexer should always run.
+
+ 
 
 
 
@@ -23,7 +82,7 @@ For each radio program that will be part of the multiplex ensemble you need to c
 
 Example :
 
-    sudo ln -s /home/odr/config/supervisor/f3.conf /etc/supervisor/conf.d/f3.conf
+    
     sudo supervisorctl reread
     sudo supervisorctl update
 
