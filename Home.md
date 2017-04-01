@@ -9,6 +9,6 @@ Here's the run down of the steps to take:
 * [Install the OpenDigitalRadio software](https://github.com/glokhoff/RaspDAB/wiki/4-Installing-the-OpenDigitalRadio-software)
 * [Get ODR-AudioEnc to operate](https://github.com/glokhoff/RaspDAB/wiki/5-Encode-audio-with-ODR-AudioEnc)
 * [Use ODR-DabMux to generate the multiplex](https://github.com/glokhoff/RaspDAB/wiki/6-Generate-the-multiplex-with-ODR-DabMux)
-* Go on air with the EasyDab board
+* [Go on air with the EasyDab board](https://github.com/glokhoff/RaspDAB/wiki/7-Get-on-air-with-the-EasyDAB-v2-board)
 * Get ODR-PadEnc to operate
 * Automate operation with Supervisor
