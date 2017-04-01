@@ -1,6 +1,6 @@
 Welcome to the RaspDAB wiki!
 
-![Photo of a RaspDAB setup](https://drive.google.com/file/d/0B__KZ6c4frgMUWZZQUJKWUtnUVk/view?usp=sharing)
+![Photo of a RaspDAB setup](https://lh3.googleusercontent.com/xwmsbN_9FZEk_8zasF-dzpAjSGXvDYWWQvw34nfMGpAJHi8_OwQ1OORnRLHqSGrEjtT1nHSEqyPH9IA=w1304-h697)
 
 Here's the run down of the steps to take:
 
