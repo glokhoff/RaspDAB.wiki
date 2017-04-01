@@ -10,5 +10,5 @@ Here's the run down of the steps to take:
 * [Get ODR-AudioEnc to operate](https://github.com/glokhoff/RaspDAB/wiki/5-Encode-audio-with-ODR-AudioEnc)
 * [Use ODR-DabMux to generate the multiplex](https://github.com/glokhoff/RaspDAB/wiki/6-Generate-the-multiplex-with-ODR-DabMux)
 * [Go on air with the EasyDab board](https://github.com/glokhoff/RaspDAB/wiki/7-Get-on-air-with-the-EasyDAB-v2-board)
-* Get ODR-PadEnc to operate
+* [Add Program Associated Data with ODR-PadEnc](https://github.com/glokhoff/RaspDAB/wiki/8-Let's-add-Program-Associated-Data-!)
 * Automate operation with Supervisor
