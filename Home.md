@@ -5,7 +5,7 @@ Here's the run down of the steps to take:
 
 * Check the [Requirements](https://github.com/glokhoff/RaspDAB/wiki/1-Requirements) whether you have everything you need
 * [[Install Raspbian|https://github.com/glokhoff/RaspDAB/wiki/2-Installing-Raspbian]] on the SD card
-* Some steps to increase security and create a new user
+* Some steps to [increase security and create a new user](https://github.com/glokhoff/RaspDAB/wiki/3-Increasing-security-and-creating-a-new-user)
 * Install the OpenDigitalRadio software
 * Get ODR-AudioEnc to operate
 * Get ODR-DabMux to operate
