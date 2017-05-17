@@ -22,6 +22,13 @@ You can also issue the command
 ```
 so anyone can change the contents of this file. This will enable you to use the settings dialog when right clicking on the 2 arrows, but be careful as anyone who can gain access can now also change the LAN settings !
 
+You may want to disable WiFi and Bluetooth altogether for an installation that is to run reliably. This can be done by adding overlays to the /boot/config.txt file, such as
+```
+dtoverlay=pi3-disable-bt
+dtoverlay=pi3-disable-wifi
+```
+See https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README 
+
 If you have a small display you may also prefer to remove the mathematica and wolfram startup icons in the taskbar. You can access the taskbar settings menu by right clicking on the taskbar.
 
 # Adding a new user
