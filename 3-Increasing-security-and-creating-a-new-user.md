@@ -14,7 +14,13 @@ If you want, you can add or remove certain programs from the main menu using the
 Now select the add/remove software program, and check that git and gcc (GNU C Compiler) are installed, by entering these names and wait until you see a checkmark to confirm. 
 
 In most cases it is convenient to set the IP address of the interface you use (the Ethernet cable is preferred, for reason of stability - in that case disable the Wifi) to a fixed one, so EasyDAB can later find it easily.  You can access the settings menu by right clicking on the 2 arrows or Wifi symbol in the upper right corner.
+
 UPDATE: Since apparently Raspbian has been updated, it seems you might get a message that the file /etc/dhcpcd.conf cannot be saved. You may want to check http://elinux.org/RPi_Setting_up_a_static_IP_in_Debian .
+You can also issue the command
+```
+    $ sudo chmod u=rwx,g=rwx,o=rwx /etc/dhcpcd.conf
+```
+so anyone can change the contents of this file. This will enable you to use the settings dialog when right clicking on the 2 arrows, but be careful as anyone who can gain access can now also change the LAN settings !
 
 If you have a small display you may also prefer to remove the mathematica and wolfram startup icons in the taskbar. You can access the taskbar settings menu by right clicking on the taskbar.
 
