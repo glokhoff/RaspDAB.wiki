@@ -11,7 +11,8 @@ Finally, set all items on the 'Localization' tab to their correct value. Especia
 
 Now select the add/remove software program, and check that git and gcc (GNU C Compiler) are installed, by entering these names and wait until you see a checkmark to confirm. 
 
-In most cases it is convenient to set the IP address of the interface you use (the Ethernet cable is preferred, for reason of stability - in that case disable the Wifi) to a fixed one, so EasyDAB can later find it easily. (We have a special page for routing help e.g. for operation from different locations.) You can access the settings menu by right clicking on the 2 arrows or Wifi symbol in the upper right corner.
+In most cases it is convenient to set the IP address of the interface you use (the Ethernet cable is preferred, for reason of stability - in that case disable the Wifi) to a fixed one, so EasyDAB can later find it easily.  You can access the settings menu by right clicking on the 2 arrows or Wifi symbol in the upper right corner.
+UPDATE: Since apparently Raspbian has been updated, it seems you might get a message that the file /etc/dhcpcd.conf cannot be saved. You may want to check http://elinux.org/RPi_Setting_up_a_static_IP_in_Debian .
 
 If you have a small display you may also prefer to remove the mathematica and wolfram startup icons in the taskbar. You can access the taskbar settings menu by right clicking on the taskbar.
 
