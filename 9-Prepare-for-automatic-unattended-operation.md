@@ -72,9 +72,9 @@ Note we give this priority 1 as the multiplexer should always run.
 
 For each radio program that will be part of the multiplex ensemble you need to create a symbolic link into the  /etc/supervisor/conf.d/ folder. This is where supervisor will look for the configuration files. Providing symbolic links will point the program to the files we just created, so supervisor will know the parameters for the audio and PAD encoders and the multiplexer.
 
-Now we can make the symbolic links:
+Now we can make the symbolic links (assuming 'odr' is your username):
 ```
-   $ sudo ln -s /home/config/supervisor/srv1.conf /etc/supervisor/conf.d/srv1.conf
+   $ sudo ln -s /home/odr/config/supervisor/srv1.conf /etc/supervisor/conf.d/srv1.conf
 ```
 for the configuration file for program srv1. You should do this for all stations you want to include in the multiplex and the multiplex program configuration file itself.
 
