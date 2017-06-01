@@ -10,5 +10,8 @@ The pre-amplifier is to pump the DAB RF signal up to a level suitable for the RF
 
 ![DAB spectrum with 30 dB shoulder distance](https://github.com/glokhoff/RaspDAB/blob/master/20170521_121120.jpg)
 
-To illustrate what is meant by this take a look at the spectrum shown above. You see the top of the DAB spectrum is flat, with steep sides going down about 30 dB's, at which point the 'shoulders' start. This was an early inspection of the transmitter's output, before the quiescent current was optimized. The 'needles' reaching down are due to the synchronization 'null' signal of the DAB signal. After optimization of the 'shoulder distance' and using a spectrum analyzer with a sufficient dynamic range (which are not that easy to find...) the spectrum looked like this: 
+To illustrate what is meant by this take a look at the spectrum shown above. You see the top of the DAB spectrum is flat, with steep sides going down about 30 dB, at which point the 'shoulders' start. This was an early inspection of the transmitter's output, before the quiescent current was optimized. The 'needles' reaching down are due to the synchronization 'null' signal of the DAB signal. After optimization of the 'shoulder distance' and using a spectrum analyzer with a sufficient dynamic range (which are not that easy to find...) the spectrum looked like this: 
 
+![RaspDAB Transmitter spectrum](https://github.com/glokhoff/RaspDAB/blob/master/20170529_210510.jpg)
+
+You see the DAB signal flat top, with the noise at the bottom at about -75 dB relative to the top. The horizontal scale is 1 MHz/division. 
