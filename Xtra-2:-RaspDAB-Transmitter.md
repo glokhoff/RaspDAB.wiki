@@ -18,7 +18,12 @@ You see the DAB signal flat top, with the noise at the bottom at about -75 dB re
 
 ![Theoretical DAB spectrum](https://github.com/glokhoff/RaspDAB/blob/master/Theoretical%20DAB%20spectrum.PNG)
 
-Compared to the earlier 30 dB shoulder distance they are actually pretty close now ! So carefull optimization really is necessary.
+Compared to the 30 dB shoulder distance of the first photograph, the second one is with 40 dB shoulder distance actually pretty close to the theoretical spectrum ! So carefull optimization really is necessary, as this will improve the signal to noise ratio and improve reception.
+
+Before you can put the signal on air, still some filtering is necessary. First of all a Low Pass Filter to remove any  harmonics that may be present at twice, three, four...etc. times the center frequency. Typically this is where the signal leaves the enclosure of what is referred to as the 'DAB transmitter'. But then there's the 'Spectrum Mask Filter'...
+
+In the DAB specification [1] the recommended spectrum mask is shown in section 15.4:
+ 
 
 Reference:
 [1] http://www.etsi.org/deliver/etsi_en/300400_300499/300401/02.01.01_60/en_300401v020101p.pdf
