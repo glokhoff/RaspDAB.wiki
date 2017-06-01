@@ -14,7 +14,7 @@ To illustrate what is meant by this take a look at the spectrum shown above. You
 
 ![RaspDAB Transmitter spectrum](https://github.com/glokhoff/RaspDAB/blob/master/20170529_210510.jpg)
 
-You see the DAB signal flat top, with the noise at the bottom at about -75 dB relative to the top. The horizontal scale is 1 MHz/division. Let's compare this with the theorectical DAB spectrum from the DAB specification [1]:
+You see the DAB signal flat top, with the noise at the bottom at about -75 dB relative to the top. The horizontal scale is 1 MHz/division. Let's compare this with the theoretical DAB spectrum from the DAB specification [1]:
 
 ![Theoretical DAB spectrum](https://github.com/glokhoff/RaspDAB/blob/master/Theoretical%20DAB%20spectrum.PNG)
 
@@ -23,7 +23,12 @@ Compared to the 30 dB shoulder distance of the first photograph, the second one 
 Before you can put the signal on air, still some filtering is necessary. First of all a Low Pass Filter to remove any  harmonics that may be present at twice, three, four...etc. times the center frequency. Typically this is where the signal leaves the enclosure of what is referred to as the 'DAB transmitter'. But then there's the 'Spectrum Mask Filter'...
 
 In the DAB specification [1] the recommended spectrum mask is shown in section 15.4:
- 
+
+![DAB Spectrum Mask](https://github.com/glokhoff/RaspDAB/blob/master/DAB%20spectrum%20mask.PNG)
+
+You see 2 limits indicated: a critical and a non-critical one. According to the specification "The solid line mask shall apply to VHF transmitters in critical areas for adjacent channel interference. The dotted line mask shall apply to VHF transmitters in other circumstances." What is considered a critical vs. a non-critical situation is up to the radiocommunications regulator of your country...
+
+These masks mean that you should stay below the levels indicated for the frequencies shown. If we look at the output of the transmitter in the last photograph we see that at 0.97 MHz it stays below the limit for the non-critical mask (-30 dB compared to the DAB signal top) and even is close to the limit for the critical mask (-45 dB). But it fails to stay below the level of -80 dB for the corner frequencies of both masks. As the theoretical DAB spectrum shows, it is actually not possible to satisfy the mask requirements without a mask filter. So you need a filter with a wide (1.54 MHz) flat pass band and then very steep edges to filter out the components beyound +/- 0.97 MHz of the center frequency. Typically cavity filters are use for this, which are rather bulky specialist contraptions, and are therefore located outside of the 'DAB transmitter' enclosure.
 
 Reference:
 [1] http://www.etsi.org/deliver/etsi_en/300400_300499/300401/02.01.01_60/en_300401v020101p.pdf
