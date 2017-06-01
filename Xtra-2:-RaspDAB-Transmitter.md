@@ -32,5 +32,7 @@ These masks mean that you should stay below the levels indicated for the frequen
 
 As the theoretical DAB spectrum shows, it is actually not possible to satisfy the mask requirements without a mask filter. So you need a filter with a wide (1.54 MHz) flat pass band and then very steep edges to filter out the components beyound +/- 0.97 MHz of the center frequency. Typically cavity filters are use for this, which are rather bulky specialist contraptions, and are therefore located outside of the 'DAB transmitter' enclosure. If the transmitter has been designed and optimized carefully it might be possible to reduce the spurious signal levels enough to be able to satisfy the non-critical mask requirements with a helical filter design.
 
+After the mask filter the signal can be fed to the antenna, which requires a description of it's own.
+
 Reference:
 [1] http://www.etsi.org/deliver/etsi_en/300400_300499/300401/02.01.01_60/en_300401v020101p.pdf
