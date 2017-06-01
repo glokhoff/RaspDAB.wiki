@@ -60,4 +60,4 @@ So you add the -p 58 to indicate the length (should be identical to the value in
 
 That's it ! You should see PAD text now on your DAB receiver, and - if you have a receiver or software to decode it (like DAB Player) - should see the slide(s) starting to appear. 
 
-For more information see the examples in the ODR Wiki. And now all elements are up and running, let's ensure this is [started automatically upon booting !] (https://github.com/glokhoff/RaspDAB/wiki/9-Prepare-for-automatic-unattended-operation)
+For more information see the examples in the ODR Wiki. And now all elements are up and running, let's ensure this is [started automatically upon booting !](https://github.com/glokhoff/RaspDAB/wiki/9-Prepare-for-automatic-unattended-operation)
