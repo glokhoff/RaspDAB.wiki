@@ -4,9 +4,9 @@ Program Associated Data is information that, as the name implies, is somehow lin
 
 So we first need to create the FIFO. This is done with
 ```
-    $ mkfifo /tmp/PAD_srv1.fifo
+    $ mkfifo /tmp/srv1_pad.fifo
 ```
-You can give any name for the fifo file, but here we stick to PAD_[service name].fifo for clarity. And it is placed in the /tmp folder as it is just a conduit to transfer information from one program to another.
+You can give any name for the fifo file, but here we stick to [service name]_pad.fifo for clarity. And it is placed in the /tmp folder as it is just a conduit to transfer information from one program to another.
 
 # DLS Text
 
@@ -16,6 +16,8 @@ We'll first create a directory for the PAD and DLS:
 ```
     $ mkdir PAD
     $ chdir PAD
+    $ mkdir srv1
+    $ chdir srv1
     $ mkdir DLS
 ```
 In this directory you can place the text files to be carried as DLS. Here we call them DLS1.txt and DLS2.txt.
@@ -41,3 +43,21 @@ In this directory you can place .jpg or .png files with a size of maximum 50 kby
 This will enable more advanced receivers to keep a categorized selection of slides in memory, e.g. the logo, news pages etc.
 
 # Including PAD in the audio stream
+
+Once you have put the text files in the PAD directory and the slide(s) in the MOT directory you can invoke the PAD encoder with 
+```
+    $ odr-padenc -o /tmp/srv1-pad.fifo -t /home/[UserID]/PAD/srv1/DLS/DLS1.txt -t /home/[UserID]/PAD/srv1/DLS/DLS2.txt -d /home/[UserID]/PAD/srv1/MOT -p 58
+```
+This will read the text files and transcode them, and also ingress the slides in the MOT directory and put all information in the fifo, where the audio encoder can pick them up. The number of PAD bytes per audio frame is signalled here as 58 (the default). You may want to reduce this at lower audio bitrates, to slightly improve the audio quality.
+
+NOTE: I have no clue why the text files have to be mentioned each individually, and just the directory of the slides needs to be indicated... Seems the latter approach could be used for the text files as well.
+
+Now the audio encoder needs to be told where to pick up the PAD: 
+```
+    $ odr-audioenc -v http://server-66.stream-server.nl:8852 -C 200 -b 64 -o tcp://localhost:59000 -D -L --audio-resampler=samplerate -L --src-converter-type=1 -l -V -p 58 -P /tmp/srv1_pad.fifo
+```
+So you add the -p 58 to indicate the length (should be identical to the value in the odr-padenc invokation) and indicate with -P the location of the PAD fifo.
+
+That's it ! You should see PAD text now on your DAB receiver, and - if you have a receiver or software to decode it (like DAB Player) - should see the slide(s) starting to appear. 
+
+For more information see the examples in the ODR Wiki. And now all elements are up and running, let's ensure this is [started automatically upon booting !] (https://github.com/glokhoff/RaspDAB/wiki/9-Prepare-for-automatic-unattended-operation)
