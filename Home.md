@@ -14,4 +14,6 @@ Here's the run down of the steps to take:
 * [Add Program Associated Data with ODR-PadEnc](https://github.com/glokhoff/RaspDAB/wiki/8-Let's-add-Program-Associated-Data-!)
 * [Automate operation with Supervisor](https://github.com/glokhoff/RaspDAB/wiki/9-Prepare-for-automatic-unattended-operation)
 
-In addition a number of documents are available to aid the selection of settings in the configuration files.
+And some extra's to help you set up a actual local DAB ensemble:
+* [Xtra 1: the RaspDAB contribution chain](https://github.com/glokhoff/RaspDAB/wiki/Xtra-1:-RaspDAB-Contribution-Chain)
+* [Xtra 2: the RaspDAB transmitter](https://github.com/glokhoff/RaspDAB/wiki/Xtra-2:-RaspDAB-Transmitter)
