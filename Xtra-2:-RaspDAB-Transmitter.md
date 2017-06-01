@@ -1,0 +1,1 @@
+Once you know how to generate a DAB signal with the RaspDAB set up you'll be interested to know how to get it amplified so you can reach a wider audience. The block diagram of a basic DAB transmitter is shown below:
