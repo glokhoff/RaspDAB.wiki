@@ -16,7 +16,7 @@ To illustrate what is meant by this take a look at the spectrum shown above. You
 
 You see the DAB signal flat top, with the noise at the bottom at about -75 dB relative to the top. The horizontal scale is 1 MHz/division. Let's compare this with the theorectical DAB spectrum from the DAB specification [1]:
 
-![Theoretical DAB spectrum](https://github.com/glokhoff/RaspDAB/blob/master/Theorectical%20DAB%20spectrum.PNG)
+![Theoretical DAB spectrum](https://github.com/glokhoff/RaspDAB/blob/master/Theoretical%20DAB%20spectrum.PNG)
 
 Compared to the earlier 30 dB shoulder distance they are actually pretty close now ! So carefull optimization really is necessary.
 
