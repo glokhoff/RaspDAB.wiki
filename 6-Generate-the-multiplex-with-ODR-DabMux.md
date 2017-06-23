@@ -103,19 +103,21 @@ Now it get's interesting...
 ```
     ; Some ensemble parameters
     ensemble {
-        id 0x4fff ; you can also use decimal if you want
+        id 0x8d4b ; you can also use decimal if you want
 ```
-_To be discussed later on: what to insert here ?_
+Every Ensemble has its own hexadecimal identifier code, such that receivers can detect they are different. There doesn't seem to be a central entity that distributes these codes (at least not in the Netherlands), so please check what ID code might be appropriate by checking the Ensemble codes of other ensembles in your region, and select a different one. 
+It does seem to be good practice to start all identity codes with the short country code as in http://www.etsi.org/deliver/etsi_ts/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf section 5.4 Country ID. For example: in the case of the Netherlands this is '8'.
 ```
-        ecc 0xec ; Extended Country Code
+        ecc 0xe3 ; Extended Country Code
 ```
-_To be discussed later on: what to insert here ?_
+From the same table we see that the extended country code is 'E3'
 ```
         local-time-offset auto  ; autmatically calculate from system local time
                                 ; or
         ;local-time-offset 1    ; in hours, supports half-hour offsets
 ```
 Keep this as is, but make sure the system clock of the Raspberry is synchronized with an NTP server.
+By the way, if the time display on the receivers is not correct, simply stop and restart the multiplexer. This may happen if the multiplexer started before the time was synchronized with the Raspberry Pi.
 ```
         ; all labels are maximum 16 characters in length
         label "OpenDigitalRadio"
@@ -143,7 +145,7 @@ Think carefully about the name for your multiplex. Some DAB receivers will use t
         }
     }
 ```
-In this section you give every radio station ('service') a unique ID ( _To be discussed later on: what to insert here ?_ ) and label that will be visible on the display of the DAB receiver so the listener can select what to listen to. By the way: you can change the part after 'srv-' with something you derive from the label you give the service, as illustrated, and keep this consistent for the subchannels and component definitions below.
+In this section you give every radio station ('service') a unique ID ( Just as the ensemble ID, start with the short country code followed by 3 hexadecimal characters you choose - check the labels of other stations first so you do not copy one by accident ! ) and label that will be visible on the display of the DAB receiver so the listener can select what to listen to. By the way: you can change the part after 'srv-' with something you derive from the label you give the service, as illustrated, and keep this consistent for the subchannels and component definitions below.
 ```
     subchannels {
         sub-fu {
@@ -155,7 +157,11 @@ In this section you give every radio station ('service') a unique ID ( _To be di
             protection 3
         }
 ```
-Here subchannels are defined, which for this simple example are audio programs only. In this first example the input is an MPEG 1 Layer II encoded audio file, which is type 'audio' (as the audio encoding in the original DAB specification). See below for using a stream from ODR-AudioEnc. You have to supply the bitrate (which should match the one you have set in the ODR-AudioEnc command line). Also a unique ID (it is probably best to number them logically 1 to ...) and the error correction protection level _To be discussed later on: what does this mean exactly  ?_
+Here subchannels are defined, which for this simple example are audio programs only. In this first example the input is an MPEG 1 Layer II encoded audio file, which is type 'audio' (as the audio encoding in the original DAB specification). See below for using a stream from ODR-AudioEnc. You have to supply the bitrate (which should match the one you have set in the ODR-AudioEnc command line). Also a unique ID (it is probably best to number them logically 1 to ...) and the error correction protection level.
+
+For 'old fashioned DAB' there are 5 error protection levels, UEP 1 to 5. UEP 1 provides the best protection, but at the cost of Capacity Units: it requires more error protection bits to be calculated and sent together with the bits that carry the audio information. This ratio is called the 'code rate'. For UEP 1 this is about 0.35, meaning that of all the bits sent for this station, almost 2/3rd are error correction bit and just about 1/3rd are bits carrying the audio information. According to https://www.ofcom.org.uk/__data/assets/pdf_file/0027/55494/annex-g.pdf the code rates for UEP 2 to 5 are approximately 0.42, 0.5, 0.6 and 0.75. UEP means 'Unequal Error Protection': some bits in the MPEG2 audio stream are better protected than others, as an error in them has an impact for a longer time than just one sample.
+In DAB+ this has changed, and modern Reed-Solomon encoding is used, protecting all audio bits the same way. There are 8 protection levels, in 2 categories A and B. EEP (Equal Error Protection) A1 to A4 have code rates from 1/4th, 3/8th, 1/2nd and 3/4th, and EEP B1 to B4 have code rates 4/9th, 4/7th, 4/6th and 4/5th . The EEP A protection can be used for bitrates in 8 kbits/sec increments, whereas the EEP B protection levels are limited to bitrates in 32 kbits/sec increments.
+(Please note, that currently the EasyDAB doesn't seem to be able to encode EEP B rates. This restricts the options available to compile the multiplex).
 ```
         sub-ri {
         ; This is our DAB+ programme, using a ZeroMQ
@@ -168,7 +174,6 @@ Here subchannels are defined, which for this simple example are audio programs o
             protection 3
 ```
 This is similar as the previous subchannel, but this is a DAB+ AAC encoded station. As inputfile a stream from the ODR-AudioEnc is defined. To establish the link, the audio encoder needs to be supplied the exact URL it needs to send the stream to. The multiplexer listens for the stream on the port and interface defined as above.
-_To be discussed later on: how to use multiple streams and full routing with remote audio encoders_
 ```
         ; ZMQ specific options, mandatory:
 
@@ -211,7 +216,7 @@ I guess from this explanation the need for a buffer when using a stream input is
         }
     }
 ```
-_To be discussed later on: what to insert here ?_
+If you are using slide show PAD later on, you need to insert an indication here. Check the OpenDigitalRadio Wiki for details.
 ```
     ; A list of outputs
     outputs {
@@ -235,7 +240,7 @@ Use this if you want to use RAW ETI. However, in our case we use ZeroMQ. So comm
     ; This output does not back-pressure the multiplexer.
         ;tcp "tcp://0.0.0.0:9200"
 ```
-_To be discussed later on: what to insert here ? I guess this is necessary for SFN ?_
+Use this for modulators that can receive an ETI stream over TCP.
 ```
     ; Throttle output to real-time (one ETI frame every 24ms)
         ;throttle "simul://"
