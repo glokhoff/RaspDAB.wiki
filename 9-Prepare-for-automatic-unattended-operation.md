@@ -36,6 +36,7 @@ Now let's have a look at the configuration file for the encoders. The following 
    command=/usr/local/bin/odr-audioenc -v [URL of audio stream] -C 200 -b 64 -r 48000 -c 2 -o tcp://localhost:59001 -D -L --audio-resampler=samplerate -L --src-converter-type=0 -p 58 -P /tmp/srv1-pad.fifo
    autostart=true
    autorestart=true
+   startretries=100
    priority=10
    stderr_logfile=/var/log/supervisor/enc-srv1.log
    stdout_logfile=/var/log/supervisor/enc-srv1.log
@@ -45,6 +46,7 @@ Now let's have a look at the configuration file for the encoders. The following 
    command=/usr/local/bin/odr-padenc -o /tmp/srv1-pad.fifo -p 58 -t /home/[UserID]/PAD/srv1/DLS/DLS1.txt -d /home/[UserID]/PAD/srv1/MOT
    autostart=true
    autorestart=true
+   startretries=100
    priority=10
    stderr_logfile=/var/log/supervisor/pad-srv1.log
    stdout_logfile=/var/log/supervisor/pad-srv1.log
@@ -52,7 +54,7 @@ Now let's have a look at the configuration file for the encoders. The following 
 So you define a name for the program that supervisor uses to identify the process it governs. In this case 2 programs, the audio encoder and PAD encoder for station srv1.
 
 You declare the command line as if you would invoke the program from a command line in a terminal window. Note that we don't use the more verbose reporting, as this would all be put in the log file, which is not necessary.
-The next 2 lines tell the supervisor program to start the program automatically, and also restart it when it stops. Then you can decalre the priority, which in our case should all be the same - perhaps with the exception of the multiplexer. And you provide the location of the log files, in this case just one file in which both error and normal log messages are collected.
+The next 2 lines tell the supervisor program to start the program automatically, and also restart it when it stops. The number of startretries may seem high, but this is to ensure the audio encoder makes a sufficient number of retries when the connection to the stream server is temporarily lost. Then you can declare the priority, which in our case should all be the same - perhaps with the exception of the multiplexer. And you provide the location of the log files, in this case just one file in which both error and normal log messages are collected.
 
 Make similar files for each station, and put these in the config/supervisor folder.
 
@@ -62,11 +64,11 @@ The configuration file for the multiplexer is similar:
    command=/usr/local/bin/odr-dabmux -e /home/[UserID]/config/mux/dab.mux
    autostart=true
    autorestart=true
-   priority=1
+   priority=100
    stderr_logfile=/var/log/supervisor/mux.log
    stdout_logfile=/var/log/supervisor/mux.log
 ``` 
-Note we give this priority 1 as the multiplexer should always run.
+Note we give this priority 100 to delay the start of the multiplexer to give the processor time to start the NTP protocol and update the time. 
 
 # Creating symbolic links #
 
