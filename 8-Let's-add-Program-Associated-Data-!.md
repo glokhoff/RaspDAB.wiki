@@ -15,9 +15,9 @@ The DLS text information is normally shown as scrolling text on the display of t
 We'll first create a directory for the PAD and DLS:
 ```
     $ mkdir PAD
-    $ chdir PAD
+    $ cd PAD
     $ mkdir srv1
-    $ chdir srv1
+    $ cd srv1
     $ mkdir DLS
 ```
 In this directory you can place the text files to be carried as DLS. Here we call them DLS1.txt and DLS2.txt.
