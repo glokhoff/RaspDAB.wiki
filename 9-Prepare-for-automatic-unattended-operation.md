@@ -33,7 +33,7 @@ Now let's have a look at the configuration file for the encoders. The following 
 ```
    [program:enc-srv1]
    # DAB encoding using odr-audioenc
-   command=/usr/local/bin/odr-audioenc -v [URL of audio stream] -C 200 -b 64 -r 48000 -c 2 -o tcp://localhost:59001 -D -L --audio-resampler=samplerate -L --src-converter-type=0 -p 58 -P /tmp/srv1-pad.fifo
+   command=/usr/local/bin/odr-audioenc -v [URL of audio stream] -C 200 -b 64 -r 48000 -c 2 -o tcp://localhost:59001 -D -L --audio-resampler=samplerate -L --src-converter-type=1 -p 58 -P /tmp/srv1-pad.fifo
    autostart=true
    autorestart=true
    startretries=100
