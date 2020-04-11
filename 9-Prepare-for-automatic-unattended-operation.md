@@ -19,7 +19,7 @@ In this manual we will put the supervisor configuration files in a folder config
 ```
 or from the graphical file manager. In this folder we make 2 subfolders, supervisor and mux:
 ```
-   $ chdir config
+   $ cd config
    $ mkdir supervisor
    $ mkdir mux
 ```
