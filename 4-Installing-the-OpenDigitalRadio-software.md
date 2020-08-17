@@ -41,6 +41,8 @@ You can go and do something else, as it is a lengthy process (about 2 hours, dep
 
 Once the script is ready you will have a new directory dab in the home directory in which the ODR software is located.
 
+# New, preferred method
+
 **2020-04-11 RECOMMENDED** : just install ODR-DabMux, ODR-AudioEnc and ODR-PadEnc according to the installation instructions in the Opendigitalradio github. 
 
 For ODR-DabMux there is one exception: this does not install correctly as a library is reported to be missing in the ./configure step. Luckily Matthias Brändli gives the solution in https://groups.google.com/forum/#!topic/crc-mmbtools/fWNTy9T1imU (which is a group you should subscribe to for tips and tricks anyhow ;o) ). In stead of
