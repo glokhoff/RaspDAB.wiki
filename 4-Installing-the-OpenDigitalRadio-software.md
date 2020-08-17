@@ -53,6 +53,12 @@ use
 ```
     $ ./configure --with-boost-libdir=/usr/lib/arm-linux-gnueabihf 
 ```
+When you get an error whilst running configure about not being able to link against boost-thread you may need to install this, e.g. by running 
+```
+    $ sudo apt-get install libboost-all-dev
+```
+This will install a whole bunch of libraries, most of which are not necessary for this, but at least you can build the DabMux program... ;o)
+
 The ODR-PadEnc installation doesn't mention the step to clone the code first, but just look at how to do this for ODR-AudioEnc and you will get the idea.
 
 And for ODR-AudioEnc be aware that vlc-plugins-base doesn't exist, you should use vlc-plugin-base (it's a typo, see https://groups.google.com/forum/#!searchin/crc-mmbtools/vlc-plugins-base/crc-mmbtools/yr_AydOS_cY/35cM5kF6AgAJ )
