@@ -2,6 +2,34 @@ After you have logged in as the new user (let's assume ' odr'), it is time to in
 
 As the modulation of the DAB signal will be performed by the EasyDAB board, it is not necessary to install ODR-DabMod and related packages. 
 
+Originally a script was provided to install the necessary programs (see at the end of this page). But it proved cumbersome to keep it up to date with continuos changes due to new development and new linux releases. So I advise to just install ODR-DabMux, ODR-AudioEnc and ODR-PadEnc according to the installation instructions on the various Opendigitalradio github pages.
+
+For ODR-DabMux there is one exception: this does not install correctly as a library is reported to be missing in the ./configure step. Luckily Matthias Brändli gives the solution in https://groups.google.com/forum/#!topic/crc-mmbtools/fWNTy9T1imU (which is a group you should subscribe to for tips and tricks anyhow ;o) ). In stead of
+```
+    $ ./configure
+```
+use
+```
+    $ ./configure --with-boost-libdir=/usr/lib/arm-linux-gnueabihf 
+```
+When you get an error whilst running configure about not being able to link against boost-thread you may need to install this, e.g. by running 
+```
+    $ sudo apt-get install libboost-all-dev
+```
+This will install a whole bunch of libraries, most of which are not necessary for this, but at least you can build the DabMux program... ;o)
+
+The ODR-PadEnc installation doesn't mention the step to clone the code first, but just look at how to do this for ODR-AudioEnc and you will get the idea.
+
+And for ODR-AudioEnc be aware that vlc-plugins-base doesn't exist, you should use vlc-plugin-base (it's a typo, see https://groups.google.com/forum/#!searchin/crc-mmbtools/vlc-plugins-base/crc-mmbtools/yr_AydOS_cY/35cM5kF6AgAJ )
+
+Once the programs are installed you can check the availability of the programs by running them with the -h option, which will show the help information, e.g.
+```
+    $ odr-audioenc -h
+```
+Now the fun starts ! Let's see how to [encode using ODR-AudioEnc](https://github.com/glokhoff/RaspDAB/wiki/5-Encode-audio-with-ODR-AudioEnc) !
+
+
+# OLD installation with script
 
 **2020-04-11 WARNING: OLD** (_but might still be useful if you take some time to adjust the script. For more recent recommended procedure see below_): I have modified the debian.sh script such that just the non-modulation related programs are installed, and called it raspdab.sh . You can find it in the github repository. Download it and save it in the home directory of the new user.
 
@@ -40,31 +68,3 @@ It will first do some checks and ask whether or not you are sure what you are ab
 You can go and do something else, as it is a lengthy process (about 2 hours, depending on your internet speed) downloading all packages, compiling those and installing them. But be sure to check every once in a while, as you will have to provide the user password a couple of times.
 
 Once the script is ready you will have a new directory dab in the home directory in which the ODR software is located.
-
-# New, preferred method
-
-**2020-04-11 RECOMMENDED** : just install ODR-DabMux, ODR-AudioEnc and ODR-PadEnc according to the installation instructions in the Opendigitalradio github. 
-
-For ODR-DabMux there is one exception: this does not install correctly as a library is reported to be missing in the ./configure step. Luckily Matthias Brändli gives the solution in https://groups.google.com/forum/#!topic/crc-mmbtools/fWNTy9T1imU (which is a group you should subscribe to for tips and tricks anyhow ;o) ). In stead of
-```
-    $ ./configure
-```
-use
-```
-    $ ./configure --with-boost-libdir=/usr/lib/arm-linux-gnueabihf 
-```
-When you get an error whilst running configure about not being able to link against boost-thread you may need to install this, e.g. by running 
-```
-    $ sudo apt-get install libboost-all-dev
-```
-This will install a whole bunch of libraries, most of which are not necessary for this, but at least you can build the DabMux program... ;o)
-
-The ODR-PadEnc installation doesn't mention the step to clone the code first, but just look at how to do this for ODR-AudioEnc and you will get the idea.
-
-And for ODR-AudioEnc be aware that vlc-plugins-base doesn't exist, you should use vlc-plugin-base (it's a typo, see https://groups.google.com/forum/#!searchin/crc-mmbtools/vlc-plugins-base/crc-mmbtools/yr_AydOS_cY/35cM5kF6AgAJ )
-
-Once the programs are installed you can check the availability of the programs by running them with the -h option, which will show the help information, e.g.
-```
-    $ odr-audioenc -h
-```
-Now the fun starts ! Let's see how to [encode using ODR-AudioEnc](https://github.com/glokhoff/RaspDAB/wiki/5-Encode-audio-with-ODR-AudioEnc) !
