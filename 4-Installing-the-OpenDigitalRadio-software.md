@@ -47,8 +47,6 @@ Let's first see if there are updates, so type
 ```
 You will see the system contacting the software repositories and download any updates that are required.
 
-# RaspDAB script
-
 By default the script will not run, so we have to make it executable. Assuming you operate from the home directory, enter
 ```
     $ chmod +x raspdab.sh
